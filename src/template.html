@@ -6,6 +6,31 @@
     <title>Weather App</title>
 </head>
 <body>
-    <h1>Weather App</h1>
+    <header>
+        <h1>Weather App</h1>
+
+        <form id="search-form">
+            <input
+                type="text"
+                id="location-input"
+                placeholder="Enter a city..."
+                aria-label="Search location"
+                autocomplete="off"
+                required
+            />
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <main id="weather-container">
+        <p>Search for a city to view its weather.</p>
+    </main>
+
+    <footer>
+        Weather data provided by
+        <a href="https://www.visualcrossing.com/">
+            Visual Crossing
+        </a>
+    </footer>
 </body>
 </html>
