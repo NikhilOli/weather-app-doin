@@ -13,7 +13,8 @@ form.addEventListener("submit", async (e) => {
     const inputLocation = locationInput.value.trim();
     if (!inputLocation) return;
     const weather = await getWeather(inputLocation);
-    console.log("The weather of " + weather.location + " is", weather.temp);
+    console.log("The weather of " + weather.location + " is", weather);
+    console.log(weather.forecast);
     locationInput.value = "";
     renderWeather(weather); 
     } catch (error) {
