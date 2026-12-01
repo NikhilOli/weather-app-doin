@@ -41,3 +41,10 @@ function processWeatherData(data) {
   return weatherInfoObj;
 }
 
+export function convertTemperature(temp, unit) {
+    if (unit === "C") {
+      return temp
+    }
+    const tempF =  temp * 9/5 + 32;
+    return tempF
+}

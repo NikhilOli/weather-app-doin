@@ -1,8 +1,9 @@
+import { convertTemperature } from "./weather";
 
 
 const weatherContainer = document.querySelector("#weather-container");
 
-export function renderWeather(weather) {
+export function renderWeather(weather, unit) {
     weatherContainer.replaceChildren();
     const location = document.createElement("h2");
     const temp = document.createElement("h3"); 
@@ -12,18 +13,20 @@ export function renderWeather(weather) {
     const windSpeed = document.createElement("p");
     
 location.textContent = weather.location;
-temp.textContent = `${weather.temp}°C`;
+const convertedTemp = convertTemperature(weather.temp, unit);
+const convertedFeelslike = convertTemperature(weather.feelslike, unit);
+temp.textContent = `${convertedTemp.toFixed(1)}°${unit}`;
 conditions.textContent = `Conditions: ${weather.conditions}`;
 humidity.textContent = `Humidity: ${weather.humidity}%`;
-feelsLike.textContent = `Feels like: ${weather.feelslike}°C`;
+feelsLike.textContent = `Feels like: ${convertedFeelslike.toFixed(1)}°${unit}`;
 windSpeed.textContent = `Wind speed: ${weather.windspeed} km/h`;
 
 weatherContainer.append(location, temp, conditions, feelsLike, humidity, windSpeed);
 
-renderForecast(weather.forecast);
+renderForecast(weather.forecast, unit);
 }
 
-function renderForecast(days) {
+function renderForecast(days, unit) {
     const forecast = document.createElement("div");
     const heading = document.createElement("h2");
     heading.textContent = "5-Day Forecast";
@@ -38,11 +41,16 @@ function renderForecast(days) {
         const formattedDate = forecastDate.toLocaleDateString("en-US", {
         weekday: "long"
         });
-        maxTemp.textContent = `Max: ${day.tempmax}°C`;
-        minTemp.textContent = `Min: ${day.tempmin}°C`;
+
+        const convertedMaxTemp = convertTemperature(day.tempmax, unit);
+        const convertedMinTemp = convertTemperature(day.tempmin, unit);
+
+        maxTemp.textContent = `Max: ${convertedMaxTemp.toFixed(1)}°${unit}`;
+        minTemp.textContent = `Min: ${convertedMinTemp.toFixed(1)}°${unit}`;
+        date.textContent = formattedDate;
         conditions.textContent = day.conditions;
 
-        dayElement.append(formattedDate, maxTemp, minTemp, conditions);
+        dayElement.append(date, maxTemp, minTemp, conditions);
         forecast.appendChild(dayElement);
     })
     weatherContainer.append(heading, forecast);
