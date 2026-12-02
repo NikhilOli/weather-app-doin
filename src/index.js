@@ -1,39 +1,42 @@
-import { renderWeather } from "./modules/dom";
-import { convertTemperature, getWeather } from "./modules/weather";
+import { renderWeather, showError, showLoading } from "./modules/dom";
+import { getWeather } from "./modules/weather";
 import "./style.css";
-
-console.log("Weather App initialized!");
 
 const form = document.querySelector("#search-form");
 const locationInput = document.querySelector("#location-input");
 
+let isLoading = false;
 let currentWeather = null;
 let currentUnit = "C";
-const celciusBtn = document.querySelector("#celsius-btn");
+const celsiusBtn = document.querySelector("#celsius-btn");
 const fahrenheitBtn = document.querySelector("#fahrenheit-btn");
 
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isLoading) return;
     try {
     const inputLocation = locationInput.value.trim();
     if (!inputLocation) return;
+    showLoading();
+    isLoading = true;
     currentWeather = await getWeather(inputLocation);
-    console.log("The weather of " + currentWeather.location + " is", currentWeather);
-    console.log(currentWeather.forecast);
     locationInput.value = "";
     renderWeather(currentWeather, currentUnit); 
     } catch (error) {
-        console.error(error.message);
+        showError("Unable to fetch weather. Please check the location and try again.");
+        currentWeather = null;
+    } finally {
+        isLoading = false
     }
     
 })
 fahrenheitBtn.addEventListener("click", () => {
     currentUnit = "F";
-    if (!currentWeather) return;
+if (!currentWeather || isLoading) return;
     renderWeather(currentWeather, currentUnit);
 });
-celciusBtn.addEventListener("click", () => {
+celsiusBtn.addEventListener("click", () => {
     currentUnit = "C";
-    if (!currentWeather) return;
+if (!currentWeather || isLoading) return;
     renderWeather(currentWeather, currentUnit);
 });

@@ -20,7 +20,7 @@ conditions.textContent = `Conditions: ${weather.conditions}`;
 humidity.textContent = `Humidity: ${weather.humidity}%`;
 feelsLike.textContent = `Feels like: ${convertedFeelslike.toFixed(1)}°${unit}`;
 windSpeed.textContent = `Wind speed: ${weather.windspeed} km/h`;
-
+console.log("Weather icon",weather.icon);
 weatherContainer.append(location, temp, conditions, feelsLike, humidity, windSpeed);
 
 renderForecast(weather.forecast, unit);
@@ -55,3 +55,18 @@ function renderForecast(days, unit) {
     })
     weatherContainer.append(heading, forecast);
 }
+
+export function showLoading() {
+    weatherContainer.replaceChildren();
+    const loadingText = document.createElement("h2");
+    loadingText.textContent = "Fetching weather...";
+    weatherContainer.appendChild(loadingText);
+}
+
+export function showError(message) {
+    weatherContainer.replaceChildren();
+    const errorText = document.createElement("h2");
+    errorText.textContent = message;
+    weatherContainer.appendChild(errorText);
+}
+
