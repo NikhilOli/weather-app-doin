@@ -7,3 +7,37 @@
 body {
     font-family: Arial, sans-serif;
 }
+body {
+    transition: background-color 0.4s ease;
+}
+
+body.clear-day {
+    background-color: #dbeafe;
+}
+
+body.clear-night {
+    background-color: #172554;
+    color: white;
+}
+
+body.cloudy {
+    background-color: #cbd5e1;
+}
+
+body.partly-cloudy-day {
+    background-color: #e0f2fe;
+}
+
+body.partly-cloudy-night {
+    background-color: #334155;
+    color: white;
+}
+
+body.rain {
+    background-color: #64748b;
+    color: white;
+}
+
+body.snow {
+    background-color: #f1f5f9;
+}
