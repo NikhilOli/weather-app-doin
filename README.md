@@ -4,6 +4,10 @@ A weather forecast application built as part of The Odin Project JavaScript curr
 
 The app allows users to search for a location and view its current weather and five-day forecast using the Visual Crossing Weather API.
 
+## Live Demo
+
+[View Weather App](https://nikhiloli.github.io/weather-app-doin/)
+
 ## Features
 
 - Search weather by location
