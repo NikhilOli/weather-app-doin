@@ -4,39 +4,73 @@ import "./style.css";
 
 const form = document.querySelector("#search-form");
 const locationInput = document.querySelector("#location-input");
+const searchBtn = form.querySelector('button[type="submit"]');
+
+const celsiusBtn = document.querySelector("#celsius-btn");
+const fahrenheitBtn = document.querySelector("#fahrenheit-btn");
 
 let isLoading = false;
 let currentWeather = null;
 let currentUnit = "C";
-const celsiusBtn = document.querySelector("#celsius-btn");
-const fahrenheitBtn = document.querySelector("#fahrenheit-btn");
 
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
     if (isLoading) return;
-    try {
+
     const inputLocation = locationInput.value.trim();
+
     if (!inputLocation) return;
-    showLoading();
-    isLoading = true;
-    currentWeather = await getWeather(inputLocation);
-    locationInput.value = "";
-    renderWeather(currentWeather, currentUnit); 
+
+    try {
+        isLoading = true;
+        searchBtn.disabled = true;
+        searchBtn.textContent = "Searching...";
+
+        showLoading();
+
+        currentWeather = await getWeather(inputLocation);
+
+        locationInput.value = "";
+
+        renderWeather(currentWeather, currentUnit);
+
     } catch (error) {
-        showError("Unable to fetch weather. Please check the location and try again.");
+        console.error(error);
+
         currentWeather = null;
+
+        showError("Unable to fetch weather. Please check the location and try again.");
+
     } finally {
-        isLoading = false
+        isLoading = false;
+        searchBtn.disabled = false;
+        searchBtn.textContent = "Search";
     }
-    
-})
+});
+
 fahrenheitBtn.addEventListener("click", () => {
     currentUnit = "F";
-if (!currentWeather || isLoading) return;
+    updateUnitButtons();
+
+    if (!currentWeather || isLoading) return;
+
     renderWeather(currentWeather, currentUnit);
 });
+
 celsiusBtn.addEventListener("click", () => {
     currentUnit = "C";
-if (!currentWeather || isLoading) return;
+    updateUnitButtons();
+
+    if (!currentWeather || isLoading) return;
+
     renderWeather(currentWeather, currentUnit);
 });
+
+function updateUnitButtons() {
+    celsiusBtn.classList.toggle("active", currentUnit === "C");
+    fahrenheitBtn.classList.toggle("active", currentUnit === "F");
+
+    celsiusBtn.setAttribute("aria-pressed", currentUnit === "C");
+    fahrenheitBtn.setAttribute("aria-pressed", currentUnit === "F");
+}
